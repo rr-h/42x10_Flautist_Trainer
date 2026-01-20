@@ -1,73 +1,125 @@
-# React + TypeScript + Vite
+# 🎵 Flute Trainer - Interactive Flute Learning App
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+A production-ready web application that helps learners practice flute pieces by displaying sheet music with interactive fingering charts for concert flute (C foot).
 
-Currently, two official plugins are available:
+## ✨ Features
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Babel](https://babeljs.io/) (or [oxc](https://oxc.rs) when used in [rolldown-vite](https://vite.dev/guide/rolldown)) for Fast Refresh
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/) for Fast Refresh
+- **MusicXML File Upload**: Drag-and-drop or browse to upload MusicXML files
+- **Rendered Music Score**: Visual representation of the sheet music using VexFlow
+- **Interactive Fingering Charts**: Concert flute (C foot) fingering diagrams for each note
+- **Note-by-Note Practice**: Step through the piece one note at a time with Previous/Next navigation
+- **Visual Feedback**: Current note is highlighted in both the score and fingering chart
+- **Complete Fingering Overview**: View all fingerings used in the piece at a glance
 
-## React Compiler
+## 🚀 Getting Started
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+### Prerequisites
 
-## Expanding the ESLint configuration
+- Node.js (version 18 or higher)
+- npm or yarn
 
-If you are developing a production application, we recommend updating the configuration to enable type-aware lint rules:
+### Installation
 
-```js
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
-
-      // Remove tseslint.configs.recommended and replace with this
-      tseslint.configs.recommendedTypeChecked,
-      // Alternatively, use this for stricter rules
-      tseslint.configs.strictTypeChecked,
-      // Optionally, add this for stylistic rules
-      tseslint.configs.stylisticTypeChecked,
-
-      // Other configs...
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
+1. Clone the repository:
+```bash
+git clone https://github.com/rr-h/42x10_Flautist_Trainer.git
+cd 42x10_Flautist_Trainer
 ```
 
-You can also install [eslint-plugin-react-x](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-x) and [eslint-plugin-react-dom](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-dom) for React-specific lint rules:
-
-```js
-// eslint.config.js
-import reactX from 'eslint-plugin-react-x'
-import reactDom from 'eslint-plugin-react-dom'
-
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
-      // Enable lint rules for React
-      reactX.configs['recommended-typescript'],
-      // Enable lint rules for React DOM
-      reactDom.configs.recommended,
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
+2. Install dependencies:
+```bash
+npm install
 ```
+
+### Development
+
+Run the development server:
+```bash
+npm run dev
+```
+
+The app will be available at `http://localhost:5173`
+
+### Build for Production
+
+Build the app for production:
+```bash
+npm run build
+```
+
+Preview the production build:
+```bash
+npm run preview
+```
+
+### Linting
+
+Run the linter:
+```bash
+npm run lint
+```
+
+## 📖 Usage
+
+1. **Upload a MusicXML File**: Click or drag-and-drop a `.xml` or `.musicxml` file
+2. **View the Score**: The rendered music notation will appear
+3. **Practice Notes**: Use the Previous/Next buttons to step through each note
+4. **Learn Fingerings**: See the exact finger positions for each note
+5. **Review All Fingerings**: Scroll down to see all fingerings used in the piece
+
+### Sample File
+
+A sample MusicXML file is included at `public/samples/simple-scale.xml` for testing.
+
+## 🎼 Supported Note Range
+
+The app includes fingering charts for concert flute (C foot) covering:
+- **Low Register**: C4 to B4
+- **Middle Register**: C5 to B5  
+- **High Register**: C6 to G6
+
+## 🛠️ Tech Stack
+
+- **React 19** - UI framework
+- **TypeScript** - Type-safe development
+- **Vite** - Fast build tool and dev server
+- **VexFlow** - Music notation rendering
+- **MusicXML** - Standard music notation format
+
+## 📁 Project Structure
+
+```
+src/
+├── components/          # React components
+│   ├── FileUpload.tsx   # File upload component
+│   ├── MusicScore.tsx   # Score renderer
+│   └── FingeringChart.tsx # Fingering display
+├── data/                # Data files
+│   └── fluteFingeringData.ts # Flute fingering charts
+├── utils/               # Utility functions
+│   └── musicXMLParser.ts # MusicXML parser
+├── App.tsx              # Main app component
+└── main.tsx             # App entry point
+```
+
+## 🎯 Future Enhancements
+
+- Support for more instruments
+- Metronome integration
+- Progress tracking
+- Multiple file management
+- Print-friendly fingering charts
+- Audio playback
+- Practice statistics
+
+## 📝 License
+
+This project is open source and available under the MIT License.
+
+## 🤝 Contributing
+
+Contributions, issues, and feature requests are welcome!
+
+## 👥 Authors
+
+- Built with ❤️ for music learners
