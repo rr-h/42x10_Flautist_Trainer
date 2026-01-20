@@ -1,0 +1,38 @@
+.music-score-container {
+  background: white;
+  border-radius: 12px;
+  padding: 20px;
+  margin: 20px 0;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+}
+
+.music-score-container h2 {
+  margin: 0 0 20px 0;
+  color: #2c3e50;
+  font-size: 1.5em;
+  text-align: center;
+}
+
+.music-score {
+  overflow-x: auto;
+  min-height: 200px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.music-score svg {
+  max-width: 100%;
+  height: auto;
+}
+
+/* Responsive design */
+@media (max-width: 768px) {
+  .music-score-container {
+    padding: 15px;
+  }
+  
+  .music-score-container h2 {
+    font-size: 1.2em;
+  }
+}
